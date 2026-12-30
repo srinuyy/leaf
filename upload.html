@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Upload a leaf photo</h1>
+<form method="post" enctype="multipart/form-data">
+  <input type="file" name="photo" accept="image/jpeg,image/png" required>
+  <button type="submit">Check leaf</button>
+</form>
+{% if error %}<p class="alert">{{ error }}</p>{% endif %}
+{% if matches %}
+  <img src="data:image/jpeg;base64,{{ preview }}" alt="Your leaf photo">
+  {% set best = matches[0] %}
+  {% if best.score < 60 %}
+    <h2>Not sure. Try a clearer photo.</h2>
+  {% elif best.disease|lower == "healthy" %}
+    <h2>{{ best.plant }}: healthy leaf</h2>
+  {% else %}
+    <h2>{{ best.plant }}: {{ best.disease }}</h2>
+  {% endif %}
+  <h3>Top 3 matches</h3>
+  {% for m in matches %}
+    <p>{{ m.plant }}, {{ m.disease }}: {{ m.score }}%<br><progress max="100" value="{{ m.score }}"></progress></p>
+  {% endfor %}
+{% endif %}
+{% endblock %}

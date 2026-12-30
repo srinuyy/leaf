@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaf Disease Detection</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav>
+  <strong>Leaf Disease Detection</strong>
+  <a href="/">Home</a><a href="/upload">Upload</a><a href="/about">About</a>
+</nav>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>

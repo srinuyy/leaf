@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>About the project</h1>
+<p>This project uses transfer learning: MobileNetV2, pretrained on ImageNet, with a new final layer trained on 38 classes of healthy and diseased leaves.</p>
+<p>Built with Python, TensorFlow, Flask, HTML and CSS.</p>
+<h2>Limitations</h2>
+<p>It only knows the crops in its dataset. Accuracy is lower on field photos, and a photo that is not a leaf can still get a label.</p>
+{% endblock %}
